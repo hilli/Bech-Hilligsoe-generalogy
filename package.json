@@ -1,0 +1,15 @@
+{
+  "name": "bech-hilligsoe-genealogy",
+  "private": true,
+  "type": "module",
+  "description": "Static, installable family-tree website generated from Hilligsoe.ged",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "test": "node --test test/",
+    "icons": "sh tools/icons.sh"
+  }
+}
