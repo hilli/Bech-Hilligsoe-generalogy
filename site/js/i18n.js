@@ -6,7 +6,7 @@ const STRINGS = {
     'nav.home': 'Overview', 'nav.tree': 'Tree', 'nav.people': 'People', 'nav.relation': 'Relations', 'nav.timeline': 'Timeline', 'nav.places': 'Places',
     'search.placeholder': 'Search name, year or place…', 'search.none': 'No one found', 'search.open': 'Search',
     'theme.toDark': 'Use dark theme', 'theme.toLight': 'Use light theme',
-    'lang.other': 'Dansk', 'lang.switch': 'Skift til dansk',
+    'lang.label': 'Language',
     'install': 'Install', 'update.ready': 'A new version is available.', 'update.reload': 'Reload', 'offline.ready': 'Ready to use offline.',
     'unknown': 'Unknown', 'years': '{n} years',
     'home.kicker': 'Family history', 'home.title': 'The Bech\u00a0· Hilligsøe family',
@@ -52,7 +52,7 @@ const STRINGS = {
     'nav.home': 'Overblik', 'nav.tree': 'Stamtræ', 'nav.people': 'Personer', 'nav.relation': 'Relationer', 'nav.timeline': 'Tidslinje', 'nav.places': 'Steder',
     'search.placeholder': 'Søg navn, år eller sted…', 'search.none': 'Ingen fundet', 'search.open': 'Søg',
     'theme.toDark': 'Brug mørkt tema', 'theme.toLight': 'Brug lyst tema',
-    'lang.other': 'English', 'lang.switch': 'Switch to English',
+    'lang.label': 'Sprog',
     'install': 'Installér', 'update.ready': 'Der er en ny version.', 'update.reload': 'Genindlæs', 'offline.ready': 'Klar til brug offline.',
     'unknown': 'Ukendt', 'years': '{n} år',
     'home.kicker': 'Slægtshistorie', 'home.title': 'Slægten Bech\u00a0· Hilligsøe',
@@ -100,7 +100,9 @@ const MONTHS = {
   da: ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'],
 };
 
-let lang = localStorage.getItem('lang') ?? (navigator.language?.toLowerCase().startsWith('da') ? 'da' : 'en');
+const pick = (code) => ['da', 'en'].find((l) => code?.toLowerCase().startsWith(l));
+// A saved choice wins, then the browser's first Danish or English preference, else English.
+let lang = pick(localStorage.getItem('lang')) ?? (navigator.languages ?? [navigator.language]).map(pick).find(Boolean) ?? 'en';
 document.documentElement.lang = lang;
 
 export const getLang = () => lang;

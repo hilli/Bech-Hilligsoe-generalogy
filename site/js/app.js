@@ -107,10 +107,9 @@ function renderChrome() {
   const search = document.getElementById('search-input');
   search.placeholder = t('search.placeholder');
   search.setAttribute('aria-label', t('search.open'));
-  const langBtn = document.getElementById('lang-btn');
-  langBtn.textContent = getLang() === 'da' ? 'EN' : 'DA';
-  langBtn.title = t('lang.switch');
-  langBtn.setAttribute('aria-label', t('lang.switch'));
+  const langSwitch = document.getElementById('lang-switch');
+  langSwitch.setAttribute('aria-label', t('lang.label'));
+  for (const b of langSwitch.children) b.setAttribute('aria-pressed', b.dataset.lang === getLang());
   const installBtn = document.getElementById('install-btn');
   installBtn.innerHTML = `${icon('install')}<span>${t('install')}</span>`;
   document.getElementById('search-toggle').setAttribute('aria-label', t('search.open'));
@@ -247,9 +246,11 @@ function setupChromeEvents() {
     search.focus();
   });
 
-  document.getElementById('lang-btn').addEventListener('click', () => {
+  document.getElementById('lang-switch').addEventListener('click', (e) => {
+    const next = e.target.closest('[data-lang]')?.dataset.lang;
+    if (!next || next === getLang()) return;
     transition(() => {
-      setLang(getLang() === 'da' ? 'en' : 'da');
+      setLang(next);
       renderChrome();
       mountView(parseRoute());
     }, 'lang');
